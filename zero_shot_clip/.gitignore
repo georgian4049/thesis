@@ -1,0 +1,15 @@
+data/
+*.txt
+wandb/
+clip_env/
+clip/
+__pycache__/
+artifacts/
+checkpoint*
+setting*
+*.pkl
+*.txt
+*.pth
+*.jpg
+*.png
+\ No newl

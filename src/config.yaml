@@ -1,0 +1,100 @@
+# -------------------
+# EXPERIMENT CONTROL
+# -------------------
+# Path where datasets are stored or will be downloaded.
+data_root: "data/"
+
+# Define all the experiments you want to run.
+# The script will iterate through every combination of dataset and training_type listed here.
+experiments:
+  datasets:
+    # - "dtd"
+    # - "eurosat"
+    # - "caltech101_mid"
+    # - "oxford_pets"
+    - "food101"
+    # - "cifar100"
+    # - "flowers102"
+
+
+  training_types:
+    # - "dual_embedding_mlp"
+    # - attentive_image
+
+    # - "coop"
+    - "cross_attention"
+    # - "hierarchical_concat"
+    # - "separate_losses"
+    # - "dynamic_mlp"
+    # # # - "coarse_gated"
+    
+    # # - "deeper_mlp"
+    # # - "hybrid_mlp"
+    # - "rich_input_mlp"
+    # # - "additive_refinement"
+    # - "two_stage_hierarchical"  # New Model 1
+    # - "joint_hierarchical"      # New Model 2
+    # # - "hierarchical_gating"     # New Model 3
+
+    # - "rich_input_hierarchical"       # New Model 1
+    # - "transformer_hierarchical"      # New Model 2
+    # - "cross_attention_hierarchical"  # New Model 3
+
+    # - "post_hoc_refiner"
+    # - "dual_embedding_mlp"        # Your new Model 1
+    # - "coop"
+    # - "contextual_mlp"            # Your new Model 2
+    # - "refined_memory_mlp"        # Your new Model 3
+    # - "linear_generator"
+    # - "append_coarse"
+    # - "generic_input_mlp"
+    # - "memory_input_mlp"
+    # - instance_conditioned_dual_embedding_mlp
+    # - instance_conditioned_dual_embedding_mlp_v2
+    # - "instance_conditioned_dual_embedding_mlp_v3"
+    # 
+
+
+# -------------------
+# TRAINING PARAMETERS
+# -------------------
+# These are the default hyperparameters for all runs.
+# You can override any of them from the command line if needed.
+hyperparameters:
+  seed: 42
+  epochs: 400
+  batch_size: 64         # The script will start with this and reduce it if a memory error occurs.
+  num_workers: 4         # Keep this low for Colab/Jupyter compatibility.
+  lr: 0.0003
+  shots_per_class: 0    # Set to 0 to use the full training dataset.
+
+  # Early stopping parameters
+  early_stopping_patience: 5
+  early_stopping_delta: 0.001
+  image_feature_layer: 11
+
+# -------------------
+# MODEL PARAMETERS
+# -------------------
+model_config:
+  pretrain_clip: 'ViT-B/16'
+  ctx_init: ""
+  coarse_ctx: ""
+  n_ctx: 4 # This is the length of the fine-grained context (V_fine)
+  coarse_n_ctx: 4 # Changed to 8 for a more balanced prompt, but 4 is fine too.
+
+  # For 'coop' model only: which labels to train on.
+  class_type: "fine"
+  
+  # For 'separate_losses' model only.
+  coarse_loss_lambda: 0.5
+
+  # ===========================================================================
+  # === NEW, RECOMMENDED ADDITION FOR ABLATION STUDY ==========================
+  # ===========================================================================
+  # This flag is used by trainer.py to decide which text to use for coarse embeddings.
+  # Set to `true` to run the ablation study with "X X X X X" as input.
+  # Set to `false` (or remove the line) for all other standard runs.
+  use_random_text_for_coarse: false
+  use_contrastive_loss: false    # Set to true to activate the new loss
+  contrastive_lambda: 0.5    
